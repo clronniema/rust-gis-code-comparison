@@ -1,0 +1,21 @@
+test	side	threads	median_s	fastest_s	slowest_s	runs	check
+slope	c-gcc	1	0.012			7	
+slope	c++-gcc	1	0.012			7	
+slope	c-clang	1	0.012			7	
+slope	c++-clang	1	0.012			7	
+slope	rust	1	0.014			7	
+point_in_polygon	c-gcc	1	0.566			7	
+point_in_polygon	c++-gcc	1	0.616			7	
+point_in_polygon	c-clang	1	0.343			7	
+point_in_polygon	c++-clang	1	0.399			7	
+point_in_polygon	rust	1	0.410			7	
+haversine	c-gcc	1	0.327			7	
+haversine	c++-gcc	1	0.318			7	
+haversine	c-clang	1	0.272			7	
+haversine	c++-clang	1	0.312			7	
+haversine	rust	1	0.303			7	
+sort	c-gcc	1	0.775			7	
+sort	c++-gcc	1	0.430			7	
+sort	c-clang	1	0.760			7	
+sort	c++-clang	1	0.399			7	
+sort	rust	1	0.149			7	

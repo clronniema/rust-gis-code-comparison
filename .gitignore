@@ -1,0 +1,9 @@
+/data/
+/results/local*/
+/build/
+target/
+.venv/
+__pycache__/
+*.so
+*.pyd
+.DS_Store

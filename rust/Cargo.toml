@@ -1,0 +1,28 @@
+[package]
+name = "gis-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Rust side of the Rust and Python GIS benchmarks"
+
+# Cargo.lock pins the exact versions that were timed. Build with --locked.
+[dependencies]
+flatgeobuf = "7"
+geo = "0.34"
+geo-rasterize = "0.1"
+geo-traits = "0.3"
+geotiff-reader = "0.12"
+geotiff-writer = "0.12"
+geozero = { version = "0.15", features = ["with-geo"] }
+kiddo = "6"
+ndarray = { version = "0.17", features = ["rayon"] }
+proj-core = "0.14"
+proj4rs = "0.3"
+rayon = "1"
+rstar = "0.14"
+shapefile = { version = "0.9", features = ["geo-types"] }
+wkb = "0.9"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
