@@ -99,7 +99,7 @@ computer's specs in `machine.json`, but not its name or serial number.
 
 ## Licence
 
-No licence has been chosen for this code yet.
+The code is under the [MIT licence](LICENSE). The downloaded data has its own terms, credited below.
 
 ## Data credits
 
