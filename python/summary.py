@@ -1,8 +1,8 @@
-"""Turns the result files in a folder into summary.md, and compares them with the original figures in results/published."""
+"""Turns the result files in a folder into summary.md, and compares them with the saved cloud run."""
 import json
 from pathlib import Path
 
-PUBLISHED = Path(__file__).resolve().parent.parent / "results" / "published"
+SAVED = Path(__file__).resolve().parent.parent / "results"
 EQUAL = 1.2  # times within 20% of each other count as about equal
 SAME_RESULT = 0.001  # the two languages' results should agree to within 0.1%
 FILE_SIZES = ("02_", "04_")  # these checks are file sizes, which differ between writers
@@ -28,9 +28,9 @@ def ms(seconds):
     return f"{seconds * 1000:,.1f}" if seconds < 0.01 else f"{seconds * 1000:,.0f}"
 
 
-def ops25_table(now, published):
+def ops25_table(now, published, label):
     many = max((k[2] for k in now), default=1)
-    lines = [f"| Operation | Rust, 1 thread | Rust, {many} threads | Python, 1 thread | One thread | Same result | Original figures |",
+    lines = [f"| Operation | Rust, 1 thread | Rust, {many} threads | Python, 1 thread | One thread | Same result | {label} |",
              "|---|--:|--:|--:|---|---|---|"]
     tally, changed = {}, []
     for test in sorted({k[0] for k in now if "+" not in k[0]}):
@@ -44,13 +44,13 @@ def ops25_table(now, published):
         old = published.get((test, "rust", 1)), published.get((test, "python", 1))
         before = verdict(old[1][0], old[0][0]) if all(old) else ""
         if before and before != result:
-            changed.append(f"{test}: originally {before}, here {result}")
+            changed.append(f"{test}: {label} {before}, here {result}")
         lines.append(f"| {test} | {ms(rust[0])} | {ms(now[(test, 'rust', many)][0])} | {ms(python[0])} "
                      f"| {result} ({python[0] / rust[0]:.2f}x) | {same} | {before} |")
     count = ", ".join(f"{k} on {tally.get(k, 0)}" for k in ("Rust faster", "about equal", "Rust slower"))
     lines += ["", f"On one thread: {count}. The multiplier is Python time divided by Rust time."]
     if changed:
-        lines += ["", "**Different from the original figures:**", ""] + [f"- {c}" for c in changed]
+        lines += ["", f"**Different from the {label}:**", ""] + [f"- {c}" for c in changed]
     return lines
 
 
@@ -63,6 +63,8 @@ def plain_table(now):
 
 
 def write(folder):
+    # The cloud run is the reference. It is itself compared with the original figures.
+    base, label = ("published", "original figures") if folder.name.startswith("cloud") else ("cloud", "cloud run")
     out = [f"# Results: {folder.name}", ""]
     if (folder / "machine.json").exists():
         m = json.loads((folder / "machine.json").read_text())
@@ -75,7 +77,7 @@ def write(folder):
         if not now:
             continue
         out += [f"## {title}", ""]
-        out += ops25_table(now, read(PUBLISHED / "ops25.tsv")) if name == "ops25" else plain_table(now)
+        out += ops25_table(now, read(SAVED / base / "ops25.tsv"), label) if name == "ops25" else plain_table(now)
         extra = {k: v for k, v in now.items() if "+" in k[0]}
         if name == "ops25" and extra:
             out += ["", "Other Python methods:", ""] + plain_table(extra)

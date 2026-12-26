@@ -6,7 +6,7 @@ Times are medians in milliseconds. After a `+` is a variation on the Python meth
 
 ## 25 operations
 
-| Operation | Rust, 1 thread | Rust, 4 threads | Python, 1 thread | One thread | Same result | Original figures |
+| Operation | Rust, 1 thread | Rust, 4 threads | Python, 1 thread | One thread | Same result | original figures |
 |---|--:|--:|--:|---|---|---|
 | 01_read_vector | 143 | 144 | 258 | Rust faster (1.80x) | yes | Rust faster |
 | 02_write_vector | 53 | 66 | 104 | Rust faster (1.94x) | file size | Rust faster |
@@ -38,9 +38,9 @@ On one thread: Rust faster on 14, about equal on 3, Rust slower on 8. The multip
 
 **Different from the original figures:**
 
-- 05_reproject_points: originally Rust faster, here about equal
-- 16_erase: originally about equal, here Rust faster
-- 22_slope: originally about equal, here Rust slower
+- 05_reproject_points: original figures Rust faster, here about equal
+- 16_erase: original figures about equal, here Rust faster
+- 22_slope: original figures about equal, here Rust slower
 
 Other Python methods:
 

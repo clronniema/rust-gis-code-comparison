@@ -1,0 +1,30 @@
+{
+  "system": "macOS 14.6.1",
+  "model": "MacBookPro16,1",
+  "processor": "Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz",
+  "architecture": "x86_64",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "memory_gb": 16,
+  "python": "3.13.7",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "python_packages": {
+    "shapely": "2.2.0",
+    "geopandas": "1.2.1",
+    "pyogrio": "0.13.0",
+    "pyproj": "3.7.2",
+    "rasterio": "1.4.3",
+    "scipy": "1.18.1",
+    "numpy": "2.3.5",
+    "numba": "0.62.1",
+    "xarray": "2026.12.0",
+    "xarray-spatial": "0.10.20",
+    "exactextract": "0.3.0"
+  },
+  "c_compilers": {
+    "clang": "Apple clang version 16.0.0 (clang-1600.0.26.6)"
+  },
+  "geos": "3.14.1",
+  "threads": 4,
+  "same_machine_at_end": true
+}

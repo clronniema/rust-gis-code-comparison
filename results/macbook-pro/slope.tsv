@@ -1,0 +1,7 @@
+test	side	threads	median_s	fastest_s	slowest_s	runs	check
+slope_small	python-loop	1	0.161973	0.161206	0.173523	5	25.737868
+slope_full	numba	1	0.123966	0.123558	0.151498	5	20.747403
+slope_small	rust-from-python	1	0.003830	0.003824	0.008746	5	25.737869
+slope_full	rust-from-python	1	0.168800	0.167397	0.170007	5	20.747403
+slope_small	rust-from-python	4	0.001039	0.001000	0.001665	5	25.737869
+slope_full	rust-from-python	4	0.049320	0.047517	0.067884	5	20.747403
