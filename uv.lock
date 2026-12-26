@@ -393,6 +393,7 @@ name = "rust-vs-python-gis"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "exactextract" },
     { name = "fast-slope" },
     { name = "geopandas" },
@@ -413,6 +414,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi" },
     { name = "exactextract", specifier = "==0.3.0" },
     { name = "fast-slope", directory = "fast_slope" },
     { name = "geopandas", specifier = "==1.2.1" },

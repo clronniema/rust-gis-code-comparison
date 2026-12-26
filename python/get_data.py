@@ -2,6 +2,7 @@
 import hashlib
 import io
 import os
+import ssl
 import sys
 import urllib.request
 import zipfile
@@ -9,6 +10,7 @@ import zipfile
 os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
 if "SSL_CERT_FILE" in os.environ:  # lets rasterio work behind a company proxy
     os.environ.setdefault("GDAL_CURL_CA_BUNDLE", os.environ["SSL_CERT_FILE"])
+import certifi
 import geopandas as gpd
 import numpy as np
 import rasterio
@@ -33,6 +35,10 @@ DOWNLOADS = {
 }
 
 
+# Python from python.org on a Mac has no certificates of its own, so use the ones from certifi.
+CERTIFICATES = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE", certifi.where()))
+
+
 def sha256(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -40,7 +46,7 @@ def sha256(raw):
 def download(url, expected):
     print("downloading", url, flush=True)
     request = urllib.request.Request(url, headers={"User-Agent": "gis-bench"})
-    with urllib.request.urlopen(request, timeout=300) as response:
+    with urllib.request.urlopen(request, timeout=300, context=CERTIFICATES) as response:
         raw = response.read()
     if sha256(raw) != expected:
         sys.exit(f"{url}\nhas changed since this code was tested, so the results would not be "

@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "The same GIS operations timed in Rust and Python"
 requires-python = "==3.13.*"
 dependencies = [
+    "certifi",
     "exactextract==0.3.0",
     "geopandas==1.2.1",
     "pyogrio==0.13.0",
