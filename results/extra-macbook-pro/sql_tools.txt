@@ -1,0 +1,29 @@
+geopandas 1.2.1 shapely 2.2.0 sedonadb 0.5.0 duckdb 2.0.1 pyarrow 27.0.0 numpy 2.5.5
+geopandas  join               1     0.849 s  (0.691 to 0.875, 1.0 cores)  300529
+geopandas  summary            1     1.863 s  (1.826 to 1.988, 1.1 cores)  [204, 300529, 150192.10382972343]
+geopandas  buffer             1     5.935 s  (5.903 to 5.955, 1.0 cores)  24755.47466020609
+geopandas  dissolve           1     5.025 s  (5.023 to 5.073, 1.0 cores)  21427.61214367324
+geopandas  reproject          1     1.160 s  (1.144 to 1.205, 1.0 cores)  499855.6897645076
+geopandas  dissolve-coverage  1     0.629 s  (0.622 to 0.638, 1.0 cores)  21427.612143673214
+sedona     join               1     1.171 s  (1.160 to 1.243, 1.0 cores)  300529.0
+sedona     join               4     0.347 s  (0.329 to 0.393, 3.6 cores)  300529.0
+sedona     summary            1     1.223 s  (1.202 to 1.318, 1.0 cores)  [204, 300529, 150192.1038297236]
+sedona     summary            4     0.374 s  (0.363 to 0.478, 3.5 cores)  [204, 300529, 150192.10382972338]
+sedona     buffer             1     5.964 s  (5.919 to 6.043, 1.0 cores)  24755.474660206113
+sedona     buffer             4     5.963 s  (5.952 to 6.183, 1.0 cores)  24755.474660206113
+sedona     dissolve           1     5.064 s  (5.021 to 5.144, 1.0 cores)  21427.612143673323
+sedona     dissolve           4     5.052 s  (5.038 to 5.145, 1.0 cores)  21427.612143673323
+sedona     reproject          1     0.211 s  (0.208 to 0.266, 1.0 cores)  499855.68976450764
+sedona     reproject          4     0.068 s  (0.067 to 0.163, 2.8 cores)  499855.6897645077
+duckdb     join               1    46.427 s  (46.427 to 46.427, 1.0 cores)  300529.0
+duckdb     join               4    14.635 s  (14.153 to 14.635, 3.9 cores)  300529.0
+duckdb     summary            1    46.827 s  (46.827 to 46.827, 1.0 cores)  [204, 300529, 150192.1038297236]
+duckdb     summary            4    17.173 s  (17.173 to 17.173, 3.2 cores)  [204, 300529, 150192.10382972338]
+duckdb     buffer             1     5.921 s  (5.891 to 5.969, 1.0 cores)  24755.474660206106
+duckdb     buffer             4     5.863 s  (5.861 to 5.929, 1.0 cores)  24755.474660206106
+duckdb     dissolve           1     5.029 s  (5.007 to 5.043, 1.0 cores)  21427.61214367324
+duckdb     dissolve           4     5.005 s  (4.988 to 5.050, 1.0 cores)  21427.61214367324
+duckdb     reproject          1     0.274 s  (0.273 to 0.279, 1.0 cores)  499855.689764528
+duckdb     reproject          4     0.081 s  (0.080 to 0.081, 3.8 cores)  499855.689764508
+duckdb     dissolve-coverage  1     0.657 s  (0.644 to 0.706, 1.0 cores)  21427.61214367321
+duckdb     dissolve-coverage  4     0.636 s  (0.627 to 0.671, 1.0 cores)  21427.61214367321

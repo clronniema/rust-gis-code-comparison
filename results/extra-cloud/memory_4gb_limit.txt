@@ -1,0 +1,9 @@
+rust:ndvi:4                                   limit    4 exit    0 peak    2150 MB    8.6s result 678
+python:ndvi:4                                 limit    4 exit   -9 peak    4010 MB    1.7s result
+python:ndvi-blocks:4                          limit    4 exit    0 peak    2248 MB    2.9s result 678
+rust:join:20 million points                    limit    4 exit    0 peak     589 MB   17.8s result 6015993
+python:join:20 million points                  limit    4 exit   -9 peak    4027 MB    3.1s result
+python:join-blocks:20 million points           limit    4 exit    0 peak     539 MB   28.5s result 6015993
+python:join:10 million points                  limit    4 exit    0 peak    3591 MB   16.9s result 3011702
+rust:ndvi-grids:4                             limit    4 exit   -9 peak    3995 MB    8.2s result
+rust:ndvi-grids:4                             limit    0 exit    0 peak    5372 MB   10.6s result 678

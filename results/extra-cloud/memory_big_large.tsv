@@ -1,0 +1,13 @@
+side	job	peak_mb	footprint_mb	result
+rust	idle	15		0
+python	idle	94		0
+rust	read	181		12960000
+rust	read-no-cache	115		12960000
+python	ndvi	5402		678
+rust	ndvi-grids	5372		678
+python	ndvi-blocks	2248		678
+rust	ndvi	2150		678
+python	join	7034		6025833
+rust	join	590		6025833
+python	join-blocks	539		6025833
+rust	join-blocks	150		6025833

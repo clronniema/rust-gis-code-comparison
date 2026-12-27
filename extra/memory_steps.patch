@@ -1,0 +1,68 @@
+diff --git a/python/common.py b/python/common.py
+index d623dc2..be8eceb 100644
+--- a/python/common.py
++++ b/python/common.py
+@@ -1,4 +1,6 @@
+ """Shared by the Python benchmarks: finding the data, loading it, and timing."""
++import ctypes
++import gc
+ import os
+ import struct
+ import time
+@@ -36,6 +38,10 @@ def load_xy(name):
+     return np.fromfile(DATA / name).reshape(-1, 2)
+ 
+ 
++def status(key):
++    return next(int(l.split()[1]) for l in open("/proc/self/status") if l.startswith(key)) * 1024 / 1e6
++
++
+ def report(test, seconds, check, side="python", threads=1):
+     """Print one result row, tab separated. The columns match rust/src/lib.rs."""
+     s = sorted(seconds)
+@@ -55,7 +61,12 @@ def timed(test, run, check=float, fresh=None, side="python", threads=1):
+     while len(seconds) < 5 and not (len(seconds) == 3 and sum(seconds) > 6):
+         result = None  # free the previous result before the clock starts
+         inputs = fresh() if fresh else ()
+-        start = time.perf_counter()
++        gc.collect()
++        ctypes.CDLL(None).malloc_trim(0)  # hand freed memory back, so that reusing it still counts
++        open("/proc/self/clear_refs", "w").write("5")
++        before = status("VmRSS")
+         result = run(*inputs)
+-        seconds.append(time.perf_counter() - start)
++        seconds.append(status("VmHWM") - before)
++        after = status("VmRSS") - before
++        print("MEM", test, side, len(seconds), round(before,1), round(seconds[-1],1), round(after,1), sep="\t", flush=True)
+     report(test, seconds, check(result), side, threads)
+diff --git a/rust/src/lib.rs b/rust/src/lib.rs
+index 9109b4b..f67dfa3 100644
+--- a/rust/src/lib.rs
++++ b/rust/src/lib.rs
+@@ -90,10 +90,24 @@ pub fn time<T: Send>(
+     let mut last = None;
+     while seconds.len() < 5 && !(seconds.len() == 3 && seconds.iter().sum::<f64>() > 6.0) {
+         drop(last.take()); // free the previous result before the clock starts
+-        let start = Instant::now();
++        let _ = Instant::now();
++        unsafe { malloc_trim(0) }; // hand freed memory back, so that reusing it still counts
++        std::fs::write("/proc/self/clear_refs", "5").unwrap();
++        let before = status("VmRSS");
+         let result = pool.install(|| black_box(f()));
+-        seconds.push(start.elapsed().as_secs_f64());
++        seconds.push(status("VmHWM") - before);
++        println!("MEM\t{test}\t{side}\t{}\t{before:.1}\t{:.1}\t{:.1}", seconds.len(), seconds[seconds.len() - 1], status("VmRSS") - before);
+         last = Some(result);
+     }
+     report(test, side, pool.current_num_threads(), seconds, check(last.as_ref().unwrap()));
+ }
++
++pub fn status(key: &str) -> f64 {
++    let text = std::fs::read_to_string("/proc/self/status").unwrap();
++    let line = text.lines().find(|l| l.starts_with(key)).unwrap();
++    line.split_whitespace().nth(1).unwrap().parse::<f64>().unwrap() * 1024.0 / 1e6
++}
++
++extern "C" {
++    fn malloc_trim(pad: usize) -> i32;
++}

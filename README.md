@@ -52,6 +52,9 @@ operations, such as `uv run python run.py ops25 12 18-20`. Use `--name` to keep 
 `ops.py` and `ops.rs` use the same function names in the same order, so you can read them next to each
 other. The C and C++ versions are in `c/`.
 
+The [`extra`](extra) folder has later tests: memory use, SedonaDB and DuckDB against GeoPandas, and Rust
+written without the GIS packages.
+
 ## How the timing works
 
 - Each time is the median of five runs, or of three when the runs are slow. The `languages` test uses seven.
@@ -71,9 +74,10 @@ other. The C and C++ versions are in `c/`.
 | `results/cloud` | A complete run of this code on a cloud machine, made from a clean copy. |
 | `results/macbook-pro` | A complete run on a MacBook Pro with an Intel Core i9-9880H, 16 GB of memory and macOS 14.6.1. |
 | `results/cloud-repeat` | An earlier complete run on the same type of machine, to show how much times vary. |
+| `results/extra-cloud`, `results/extra-macbook-pro` | The tests in [`extra`](extra), which has its own notes. |
 | `results/published` | The original figures from 24 December 2026, made with earlier scripts. |
 
-Apart from the Mac run, these are from cloud machines reported as an Intel Xeon at 2.10 GHz with four
+Apart from the Mac runs and the extra tests, these are from cloud machines reported as an Intel Xeon at 2.10 GHz with four
 virtual cores and about 16 GB of memory. Specs and versions are in each folder's `machine.json`.
 
 The two complete cloud runs gave the same check values and put all 25 operations in the same group (faster, about
@@ -100,7 +104,7 @@ computer's specs in `machine.json`, but not its name or serial number.
 ## Limits
 
 - One dataset per operation, and areas with far more vertices than most people's data.
-- Memory use, and data too large for memory, are not measured.
+- The main benchmark measures time only. Memory has its own tests in [`extra`](extra).
 - Totals and counts are compared, not every individual shape.
 - Operation 24 is not quite like for like. GDAL approximates the projection by default, and the Rust code
   does not. The `+exact_projection` row shows GDAL without that shortcut. On Intel Macs, ignore that row:

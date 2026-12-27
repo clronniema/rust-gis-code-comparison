@@ -1,0 +1,11 @@
+Four threads, one run each, in two sittings. The first six rows and the last three were run separately.
+as in sql_tools.py          15.38 s  300529
+points first                16.39 s  300529
+arguments swapped           17.06 s  300529
+ST_Contains                 16.91 s  300529
+ST_Within                   16.64 s  300529
+ST_ContainsProperly         50.74 s  300529
+
+as in sql_tools.py          16.80 s  300529
+ST_DWithin, distance 0       5.54 s  300529
+the same, one thread        20.07 s  300529
